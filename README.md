@@ -1,4 +1,4 @@
-# UTAU BGM Generator v0.7
+# UTAU BGM Generator v0.8
 
 Author: itsukiMNE
 
@@ -19,7 +19,7 @@ A standalone browser-based recording BGM generator. Open `index.html` locally or
 - Save/next: two beats after vocal end.
 - Two ending beats have no new drum hits. WAV and MIDI include one additional beat of silence after the Save/Next cue at +2 beats, for a total duration of (4 + mora + 3) beats.
 - TXT follows the six-event `sec` format of the supplied OREMO configuration, uses simple English annotations, and formats time values to one decimal place.
-- The tool URL is a placeholder (`https://itsukimne.github.io/待定`) and should be changed to the actual project URL before publishing.
+- The TXT tool URL is `https://itsukimne.github.io/utau-bgm-generator`.
 
 ## Attribution
 Rhythmic reference: MIDI used for 樹月式６モーラガイドBGM.
@@ -37,3 +37,8 @@ The WAV's synthesized timbre will depend on browser audio behavior. Test TXT and
 ## v0.7 changes
 - Recording Start is fixed at 0.4 seconds after BGM playback starts, at all BPM values.
 - No other timing or audio-generation changes.
+
+## v0.8 changes
+- Updated TXT project URL to the GitHub Pages path.
+- Removed the redundant `# by itsukiMNE` comment from TXT exports.
+- Other generation and timing rules are unchanged.
