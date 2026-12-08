@@ -1,48 +1,53 @@
-# UTAU BGM Generator v0.9
+# UTAU BGM Generator v1.0.4
 
-Author: itsukiMNE
+作者：itsukiMNE
 
-A standalone browser-based recording BGM generator. Open `index.html` locally or host it on GitHub Pages.
+用于 UTAU 音源录制的独立网页 BGM 生成器。解压后使用浏览器打开 `index.html` 即可，无需安装其他软件或下载音频采样。
 
-## Controls
-- Guide Pitch: chromatic C3–B4, separate note/octave buttons.
-- BPM: 120–150, step 5.
-- Mora: 2 / 4 / 6 / 8 / 10 / 12 (default 8). Odd-mora users are advised in the UI to choose the next higher even mora; there is no automatic conversion.
-- Drum: Offbeat / Straight / Backbeat.
-- WAV (44.1 kHz) and OREMO TXT are primary exports; MIDI is under Advanced.
+## 使用方法
 
-## Timing and TXT
-- Two Guide entries at beat positions 0 and 2; vocal cues start at beat position 4.
-- Recording starts at beat 2 after BGM playback begins (1.0 seconds at 120 BPM), scaling with BPM.
-- Vocal end reference: beat position 4 + selected mora.
-- Recording stop: 1.6 beats after vocal end.
-- Save/next: two beats after vocal end.
-- Two ending beats have no new drum hits. WAV and MIDI include one additional beat of silence after the Save/Next cue at +2 beats, for a total duration of (4 + mora + 3) beats.
-- TXT follows the six-event `sec` format of the supplied OREMO configuration, uses simple English annotations, and formats time values to two decimal places.
-- The TXT tool URL is `https://itsukimne.github.io/utau-bgm-generator`.
+选择 Guide Pitch、BPM、Mora 数、Guide Pattern 、Drum Pattern 和伴奏音量，点击试听。使用 OREMO 时，请导出同一组参数的 WAV 和 TXT。Advanced 中可以导出 MIDI。请保持解压后的文件结构不变。MIDI 没有标准三角波音色，因此使用独立的 GM 陶笛音轨近似准备音；试听与 WAV 使用实际三角波。
 
-## Attribution
-Rhythmic reference: MIDI used for 樹月式６モーラガイドBGM.
+## 参数
 
-## Notes
-The WAV's synthesized timbre will depend on browser audio behavior. Test TXT and WAV with OREMO before public distribution.
+- Guide Pitch：C3～B4，默认 C4。
+- BPM：120～150，步长 5。
+- Mora：普通模式 4、6、8、10、12；歌连续音模式 4、8、12。默认 8。
+- Drum Pattern：Offbeat（默认）、Backbeat。
+- Accompaniment Volume：0/20/40/60/80/100% 六档按钮，默认 40%，仅调整风琴和鼓组；试听或导出时应用。MIDI 使用通道音量控制。
+- WAV：44100 Hz、16 bit、双声道。
 
-## v0.6 changes
-- Mora selector includes even choices only; no odd-mora conversion.
-- Removed the word “piano” from the visible Guide introduction.
-- TXT metadata shows one Mora field; event times use one decimal place.
-- Recording Stop moved to vocal end +1.6 beats; Save and Next remains at +2 beats.
-- WAV and MIDI lengths gain one silent beat after Save and Next. Core played patterns are unchanged.
+## Guide Pattern
 
-## v0.7 changes
-- Recording Start is fixed at 0.4 seconds after BGM playback starts, at all BPM values.
-- No other timing or audio-generation changes.
+以 C4 为例，每个音占一拍：
 
-## v0.8 changes
-- Updated TXT project URL to the GitHub Pages path.
-- Removed the redundant `# by itsukiMNE` comment from TXT exports.
+| 模式 | 旋律 |
+| --- | --- |
+| Flat（默认） | C4 C4 C4 C4 |
+| Alternating | B3 C#4 B3 C#4 |
+| Major | C4 D4 C4 B3 |
+| Symmetric | C4 D4 C4 A#3 |
+| Chromatic | C4 C#4 C4 B3 |
 
-## v0.9 changes
-- Recording Start now occurs at beat 2 (1.0s at 120 BPM), scaled by BPM.
-- TXT timestamps now use two decimal places.
-- Other timing, WAV and MIDI generation are unchanged.
+歌连续音模式使用专用 Organ 伴奏，准备阶段使用三角波音色，以正式发声速度预演四个音。Guide Pattern 下方显示四拍旋律，节拍位置显示准备音高及正式发声音高。切换到歌连续音时，6 mora 自动调整为 8，10 mora 调整为 12。歌连续音导出文件名附加模式名称。
+
+## 录音时间
+
+以 BGM 开始为 beat 0：普通模式的两次准备提示位于 beat 0 和 2，歌连续音模式在 beat 0、1、2、3 预演四个音；录音在 beat 2 开始；正式发声从 beat 4 开始，每个 mora 占一拍。发声结束后 1.6 拍停止录音，2 拍保存并切换下一条，再保留一拍静音。TXT 使用 sec 格式，时间保留两位小数。
+
+## 署名与注意事项
+
+节奏参考「樹月式６モーラガイドBGM」使用的 MIDI。
+
+本版本为测试版，尚需实际试听并验证 OREMO 录音效果。
+
+## 更新记录
+
+### v1.0.4
+- 歌连续音恢复每拍一个音的四拍预演，准备音使用三角波，正式发声仍为原钢琴音色。
+- MIDI 使用独立的 GM 陶笛准备音轨近似三角波。
+- 拆分 HTML、CSS 与 JavaScript，保持离线运行；普通模式、伴奏及 OREMO 时间不变。
+
+### v1.0.3
+- 歌连续音准备阶段改为四个半拍间隔的短音，随后等待两拍。
+- 节拍显示及 WAV、MIDI 同步更新；普通模式、伴奏和 OREMO 时间保持不变。
