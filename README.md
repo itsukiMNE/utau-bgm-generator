@@ -1,4 +1,4 @@
-# UTAU BGM Generator v1.0.4
+# UTAU BGM Generator v1.0.6
 
 作者：itsukiMNE
 
@@ -23,13 +23,11 @@
 
 | 模式 | 旋律 |
 | --- | --- |
-| Flat（默认） | C4 C4 C4 C4 |
-| Alternating | B3 C#4 B3 C#4 |
-| Major | C4 D4 C4 B3 |
-| Symmetric | C4 D4 C4 A#3 |
-| Chromatic | C4 C#4 C4 B3 |
+| 普通（默认） | C4 C4 C4 C4 |
+| 歌连1 | C4 D4 C4 D4 |
+| 歌连2 | C4 D4 C4 B3 |
 
-歌连续音模式使用专用 Organ 伴奏，准备阶段使用三角波音色，以正式发声速度预演四个音。Guide Pattern 下方显示四拍旋律，节拍位置显示准备音高及正式发声音高。切换到歌连续音时，6 mora 自动调整为 8，10 mora 调整为 12。歌连续音导出文件名附加模式名称。
+所有模式的 Organ 伴奏降低一个八度。歌连1与歌连2采用 I–V–I–V 和弦进行（随所选音高移调）。歌连续音模式使用专用 Organ 伴奏，准备阶段使用三角波音色，以正式发声速度预演四个音。Guide Pattern 下方显示四拍旋律，节拍位置显示准备音高及正式发声音高。切换到歌连续音时，6 mora 自动调整为 8，10 mora 调整为 12。歌连续音导出文件名附加 singing1 或 singing2。可使用 [UTAU Random Pitch Generator](https://itsukimne.github.io/utau-random-pitch-generator/) 规划多音阶录音。
 
 ## 录音时间
 
@@ -43,11 +41,12 @@
 
 ## 更新记录
 
-### v1.0.4
-- 歌连续音恢复每拍一个音的四拍预演，准备音使用三角波，正式发声仍为原钢琴音色。
-- MIDI 使用独立的 GM 陶笛准备音轨近似三角波。
-- 拆分 HTML、CSS 与 JavaScript，保持离线运行；普通模式、伴奏及 OREMO 时间不变。
+### v1.0.6
+- 统一模式名称为普通、歌连1、歌连2，显示旋律说明；导出文件名使用 singing1 / singing2。
+- 不改变 Guide、Organ、鼓组及录音时间。
 
-### v1.0.3
-- 歌连续音准备阶段改为四个半拍间隔的短音，随后等待两拍。
-- 节拍显示及 WAV、MIDI 同步更新；普通模式、伴奏和 OREMO 时间保持不变。
+### v1.0.5
+- 删除 Symmetric、Chromatic，将 Alternating 替换为 Whole Step（0、+2、0、+2 半音）。
+- Whole Step 与 Major 共用 I–V–I–V 和弦进行，保留各自的 Guide 旋律。
+- 所有模式的 Organ 降低一个八度，试听、WAV 和 MIDI 同步生效；鼓组、Guide 音色及录音时间保持不变。
+

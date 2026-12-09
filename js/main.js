@@ -17,7 +17,9 @@ refreshPitch();for(let bpm=120;bpm<=150;bpm+=5){const el=document.createElement(
 let live=null;let busy=false;
 function syncMora(){const old=+$('mora').value,allowed=$('guidePattern').value==='flat'?[4,6,8,10,12]:[4,8,12];$('mora').replaceChildren(...allowed.map(n=>new Option(String(n),String(n))));$('mora').value=String(allowed.find(n=>n>=old)??allowed[allowed.length-1]);draw()}
 function settings(){return {midi:12*(selectedOctave+1)+selectedNote,bpm:+$('bpm').value,mora:+$('mora').value,pattern:$('drum').value,guidePattern:$('guidePattern').value,accompaniment:accompanimentPercent/100}}
-function guideSuffix(s){return s.guidePattern==='flat'?'':'_'+s.guidePattern}
+// v1.0.6: Use the same mode names as Random Pitch Generator; keep ASCII filenames.
+function guideLabel(s){return {flat:'普通',whole_step:'歌连1',major:'歌连2'}[s.guidePattern]}
+function guideSuffix(s){return s.guidePattern==='flat'?'':s.guidePattern==='whole_step'?'_singing1':'_singing2'}
 // v1.0.1: Display actual sung pitches in singing modes only.
 function pitchName(midi){return notes[midi%12]+(Math.floor(midi/12)-1)}
 function draw(){let s=settings(),html='',singing=s.guidePattern!=='flat';const preview=$('guidePreview');preview.hidden=!singing;preview.textContent=singing?'Guide：'+Array.from({length:4},(_,i)=>pitchName(s.midi+guideOffset(s,i))).join(' → '):'';// v1.0.4: One preview note per beat, at the normal singing tempo.
@@ -32,6 +34,6 @@ $('downloadMidi').onclick=()=>{
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
  $('status').textContent='MIDI 已生成';
 };
-$('listen').onclick=async()=>{if(live){await live.close();live=null}const s=settings();live=new (window.AudioContext||window.webkitAudioContext)({sampleRate:44100});arrange(live,live.destination,s);$('status').textContent='试听中：'+notes[s.midi%12]+(Math.floor(s.midi/12)-1)+' / '+s.mora+'mora / '+s.bpm+' BPM / '+s.guidePattern};
+$('listen').onclick=async()=>{if(live){await live.close();live=null}const s=settings();live=new (window.AudioContext||window.webkitAudioContext)({sampleRate:44100});arrange(live,live.destination,s);$('status').textContent='试听中：'+notes[s.midi%12]+(Math.floor(s.midi/12)-1)+' / '+s.mora+'mora / '+s.bpm+' BPM / '+guideLabel(s)};
 $('stop').onclick=async()=>{if(live){await live.close();live=null}$('status').textContent='已停止'};
 $('download').onclick=async()=>{if(busy)return;busy=true;$('download').disabled=true;$('status').textContent='正在渲染 WAV…';try{const s=settings(),len=Math.ceil((4+s.mora+3)*60/s.bpm*44100),ctx=new OfflineAudioContext(2,len,44100);render(ctx,s);const buf=await ctx.startRendering(),blob=toWav(buf),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`${notes[s.midi%12].replace('#','s')}${Math.floor(s.midi/12)-1}_${s.mora}mora_${s.bpm}_${s.pattern}${guideSuffix(s)}.wav`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);$('status').textContent='WAV 已生成'}catch(err){$('status').textContent='渲染失败：'+err.message}finally{busy=false;$('download').disabled=false}};
