@@ -1,10 +1,12 @@
-# UTAU BGM Generator v1.0.6
+# UTAU BGM Generator v1.0.7
 
 作者：itsukiMNE
 
 用于 UTAU 音源录制的独立网页 BGM 生成器。解压后使用浏览器打开 `index.html` 即可，无需安装其他软件或下载音频采样。
 
 ## 使用方法
+
+右上角可切换中文、日本語、English，切换时保留当前参数及播放状态。
 
 选择 Guide Pitch、BPM、Mora 数、Guide Pattern 、Drum Pattern 和伴奏音量，点击试听。使用 OREMO 时，请导出同一组参数的 WAV 和 TXT。Advanced 中可以导出 MIDI。请保持解压后的文件结构不变。MIDI 没有标准三角波音色，因此使用独立的 GM 陶笛音轨近似准备音；试听与 WAV 使用实际三角波。
 
@@ -41,12 +43,11 @@
 
 ## 更新记录
 
+### v1.0.7
+- 新增中文、日语、英语界面切换，包括参数、说明、节拍与状态提示；英文歌连模式命名为 Melodic 1 / Melodic 2。
+- 音频合成、录音时序及导出格式不变；保留已发布的文件名升号 #。
+
 ### v1.0.6
 - 统一模式名称为普通、歌连1、歌连2，显示旋律说明；导出文件名使用 singing1 / singing2。
 - 不改变 Guide、Organ、鼓组及录音时间。
-
-### v1.0.5
-- 删除 Symmetric、Chromatic，将 Alternating 替换为 Whole Step（0、+2、0、+2 半音）。
-- Whole Step 与 Major 共用 I–V–I–V 和弦进行，保留各自的 Guide 旋律。
-- 所有模式的 Organ 降低一个八度，试听、WAV 和 MIDI 同步生效；鼓组、Guide 音色及录音时间保持不变。
 
